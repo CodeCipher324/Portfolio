@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('writeups', p => !p.data.draft)).sort((a,b) => b.data.date - a.data.date);
+---
+<Base title="Write-ups"><h1>Write-ups</h1>
+{!posts.length && <p>The first write-up is on its way.</p>}
+<div class="grid">{posts.map(p => <article class="tilt"><h3><a href={`/writeups/${p.id}`}>{p.data.title}</a></h3><p>{p.data.summary}</p></article>)}</div></Base>

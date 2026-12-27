@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro';
+const rules = ['I test only with written authorisation from someone entitled to give it.','We agree the scope, dates and allowed methods before I start.','Anything outside the scope is not touched.','I access only the data needed to prove an issue, and keep it confidential.','No denial-of-service or destructive testing unless explicitly agreed.','Findings go privately to the owner. I publish only with permission.'];
+---
+<Base title="Testing rules"><h1>Testing rules</h1><ul>{rules.map(r => <li>{r}</li>)}</ul></Base>

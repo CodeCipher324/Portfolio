@@ -1,0 +1,17 @@
+---
+import '../style.css';
+import { me } from '../data.js';
+const { title } = Astro.props;
+const nav = [['/','Home'],['/about','About'],['/projects','Projects'],['/writeups','Write-ups'],['/testing-rules','Testing rules'],['/contact','Contact']];
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} | {me.name}</title>
+<meta name="description" content="Security researcher portfolio: projects, write-ups and testing rules.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+</head><body>
+<header><a class="brand" href="/">{me.name}</a><nav>{nav.map(([h,t]) => <a href={h} aria-current={here===h?'page':undefined}>{t}</a>)}</nav></header>
+<main><slot /></main>
+<script is:inline src="/fx.js" defer></script>
+</body></html>

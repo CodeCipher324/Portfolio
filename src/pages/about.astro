@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import { me } from '../data.js';
+---
+<Base title="About"><h1>About</h1>
+<ul>{me.facts.map(f => <li>{f}</li>)}</ul>
+<h2>Skills</h2><div class="grid">{me.skills.map(s => <div class="tilt"><h3>{s}</h3></div>)}</div></Base>

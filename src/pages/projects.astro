@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+const checks = [['Secret scanning','Looks for keys, tokens and passwords committed to a repository.'],['Endpoint extraction','Lists the routes and URLs found in the code.'],['Dangerous functions','Flags calls that need a closer manual review.'],['Dependency audit','Checks third-party packages for known risks.'],['Sensitive files','Finds files that should not be in a repository.'],['Reports','Exports results as HTML and JSON.']];
+---
+<Base title="Projects"><h1>CodeGhost</h1>
+<p>A Python tool for automating security audits of source code repositories. Status: in development.</p>
+<div class="grid">{checks.map(([t,d]) => <div class="tilt"><h3>{t}</h3><p>{d}</p></div>)}</div></Base>

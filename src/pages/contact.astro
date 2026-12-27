@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { me } from '../data.js';
+const links = [['Email', me.email && `mailto:${me.email}`], ['GitHub', me.github], ['LinkedIn', me.linkedin]].filter(l => l[1]);
+---
+<Base title="Contact"><h1>Contact</h1>
+<p>Questions about a project or a write-up? Get in touch.</p>
+{links.map(([t,h]) => <a class="btn" href={h}>{t}</a>)}
+{!links.length && <p>Contact links are coming soon.</p>}</Base>
