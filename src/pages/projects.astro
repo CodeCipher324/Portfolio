@@ -1,7 +1,82 @@
 ---
 import Base from '../layouts/Base.astro';
-const checks = [['Secret scanning','Looks for keys, tokens and passwords committed to a repository.'],['Endpoint extraction','Lists the routes and URLs found in the code.'],['Dangerous functions','Flags calls that need a closer manual review.'],['Dependency audit','Checks third-party packages for known risks.'],['Sensitive files','Finds files that should not be in a repository.'],['Reports','Exports results as HTML and JSON.']];
+import { codeghost } from '../data.js';
 ---
-<Base title="Projects"><h1>CodeGhost</h1>
-<p>A Python tool for automating security audits of source code repositories. Status: in development.</p>
-<div class="grid">{checks.map(([t,d]) => <div class="tilt"><h3>{t}</h3><p>{d}</p></div>)}</div></Base>
+<Base
+  title="Projects"
+  page="projects"
+  description="CodeGhost and security research tooling built by Soham."
+>
+  <section class="shell page-header">
+    <div class="showcase-split">
+      <div>
+        <span class="eyebrow">Tooling &amp; Builds</span>
+        <h1>Projects</h1>
+        <p class="lead">
+          Security automation and source-code auditing tools built to surface real leads for manual review.
+        </p>
+        <div class="actions">
+          <button id="toggle-explode" class="btn" type="button" aria-pressed="true">
+            Assemble 3D Core
+          </button>
+          <a class="btn btn-ghost" href="/testing-rules">Testing rules</a>
+        </div>
+      </div>
+
+      <div id="projects-stage-pad" class="hero-stage-pad" style="min-height: 320px;">
+        <div id="hud-readout" class="hud-chip">
+          <strong>CODEGHOST // 6 LAYERS</strong>
+          <span>Drag to orbit · Select a check below</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell page-section" style="padding-top: 12px;">
+    <div class="glass-panel" style="padding: clamp(24px, 4vw, 36px); margin-bottom: 28px;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
+        <h2 style="margin: 0;">{codeghost.name}</h2>
+        <span class="status-pill"><span class="pulse-dot" aria-hidden="true"></span>{codeghost.language} · {codeghost.status}</span>
+      </div>
+      <p class="lead" style="margin-bottom: 0;">{codeghost.summary}</p>
+    </div>
+
+    <div class="grid-3">
+      {codeghost.checks.map((c, idx) => (
+        <article class="card layer-card" data-cg-layer={idx} tabindex="0">
+          <div class="layer-head">
+            <span class="beat-num mono">{c.num}</span>
+            <span class="layer-token">{c.token}</span>
+          </div>
+          <h3>{c.title}</h3>
+          <p style="margin-bottom: 0;">{c.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="shell page-section" style="padding-top: 16px;">
+    <span class="eyebrow">Pipeline</span>
+    <h2>How CodeGhost is designed to work</h2>
+    <div class="steps-grid" style="margin-top: 20px;">
+      {codeghost.workflow.map((w) => (
+        <article class="card step-card">
+          <span class="step-num">STAGE {w.step}</span>
+          <h3>{w.title}</h3>
+          <p style="margin-bottom: 0;">{w.detail}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="glass-panel callout" style="margin-top: 28px;">
+      <span class="eyebrow" style="margin-bottom: 8px;">Manual Verification Principle</span>
+      <h3 style="margin-bottom: 8px;">Reading the results</h3>
+      <p style="margin-bottom: 0;">{codeghost.triageNote}</p>
+    </div>
+
+    <div class="actions" style="margin-top: 28px;">
+      <a class="btn" href="/writeups">See write-ups</a>
+      <a class="btn btn-ghost" href="/contact">Ask about CodeGhost</a>
+    </div>
+  </section>
+</Base>

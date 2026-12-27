@@ -1,10 +1,29 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
+
 export async function getStaticPaths() {
-  return (await getCollection('writeups', p => !p.data.draft)).map(post => ({ params:{ slug: post.id }, props:{ post } }));
+  return (await getCollection('writeups', (p) => !p.data.draft)).map((post) => ({
+    params: { slug: post.id },
+    props: { post }
+  }));
 }
+
 const { post } = Astro.props;
 const { Content } = await render(post);
 ---
-<Base title={post.data.title}><h1>{post.data.title}</h1><p>{post.data.date.toLocaleDateString('en-IN', {dateStyle:'long'})}</p><Content /></Base>
+<Base title={post.data.title} page="writeups" description={post.data.summary}>
+  <article class="shell page-section">
+    <a class="back-link" href="/writeups">← Back to write-ups</a>
+    <header style="margin-bottom: 24px;">
+      <span class="eyebrow">
+        {post.data.date.toLocaleDateString('en-IN', { dateStyle: 'long' })}
+      </span>
+      <h1>{post.data.title}</h1>
+      <p class="lead">{post.data.summary}</p>
+    </header>
+    <div class="glass-panel prose">
+      <Content />
+    </div>
+  </article>
+</Base>

@@ -1,10 +1,143 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { me, focusAreas, codeghost, engagementSteps } from '../data.js';
+
+const posts = (await getCollection('writeups', (p) => !p.data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const latestPost = posts[0];
 ---
-<Base title="Home">
-<section class="hero"><div>
-<h1>I look for what code gives away.</h1>
-<p>I’m Soham, a security researcher focused on access control bugs, now learning source code analysis and building CodeGhost.</p>
-<a class="btn" href="/projects">See CodeGhost</a><a href="/testing-rules">How I test</a>
-</div><canvas id="sphere" role="img" aria-label="Rotating sphere of code terms. Drag to turn it."></canvas></section>
+<Base title="Home" page="home">
+  <!-- 01 // Opening Frame -->
+  <section id="chapter-hero" class="shell chapter-hero">
+    <div class="hero-copy">
+      <span class="eyebrow">01 // Security Research &amp; AppSec</span>
+      <h1>{me.headline}</h1>
+      <p class="lead">{me.intro}</p>
+      <div class="actions">
+        <a class="btn" href="/projects">Explore CodeGhost</a>
+        <a class="btn btn-ghost" href="/testing-rules">How I test</a>
+      </div>
+      <div class="scroll-cue">
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+        <span>Scroll to inspect layers</span>
+      </div>
+    </div>
+
+    <div id="hero-drag-zone" class="hero-stage-pad" aria-label="Interactive 3D security core area">
+      <div id="hud-readout" class="hud-chip">
+        <strong>CORE // READY</strong>
+        <span>Drag to orbit · Scroll to inspect</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof / Telemetry Strip -->
+  <section class="shell" aria-label="Highlights">
+    <div class="metrics-strip" data-reveal>
+      {me.metrics.map((m) => (
+        <div class="metric-cell">
+          <span class="metric-val">{m.value}</span>
+          <span class="metric-label">{m.label}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 02 // Documentary Scroll Chapter: What I Focus On -->
+  <section class="shell story-chapter">
+    <div class="chapter-intro" data-reveal>
+      <span class="eyebrow">02 // Focus Areas</span>
+      <h2>Where access boundaries fail.</h2>
+      <p>
+        Most high-impact bugs aren’t exotic memory corruption—they happen when applications trust
+        user-supplied identifiers, skip state checks, or mishandle session tokens.
+      </p>
+    </div>
+
+    <div class="beats-stack">
+      {focusAreas.map((area, idx) => (
+        <div
+          id={`beat-${area.id}`}
+          class="beat-row"
+          data-align={idx % 2 === 0 ? 'left' : 'right'}
+        >
+          <article class="card beat-card" data-reveal>
+            <div class="beat-meta">
+              <span class="beat-num">{area.num} // FOCUS</span>
+              <span class="beat-tag">{area.tag}</span>
+            </div>
+            <h3>{area.title}</h3>
+            <p>{area.description}</p>
+          </article>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 03 // Exploded 3D Product Showcase: CodeGhost -->
+  <section id="chapter-codeghost" class="shell story-chapter">
+    <div class="showcase-split">
+      <div data-reveal>
+        <span class="eyebrow">03 // Featured Build</span>
+        <h2>{codeghost.name}</h2>
+        <p class="lead">{codeghost.summary}</p>
+        <p>{codeghost.triageNote}</p>
+
+        <div class="layer-list" style="margin-top: 24px;">
+          {codeghost.checks.map((c, idx) => (
+            <article class="card layer-card" data-cg-layer={idx}>
+              <div class="layer-head">
+                <span class="beat-num mono">{c.num}</span>
+                <span class="layer-token">{c.token}</span>
+              </div>
+              <h3>{c.title}</h3>
+              <p style="font-size: 0.92rem; margin-bottom: 0;">{c.description}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="/projects">See full CodeGhost architecture</a>
+          {latestPost ? (
+            <a class="btn btn-ghost" href={`/writeups/${latestPost.id}`}>Read latest write-up</a>
+          ) : (
+            <a class="btn btn-ghost" href="/about">About my background</a>
+          )}
+        </div>
+      </div>
+
+      <div id="codeghost-drag-zone" class="stage-spacer hero-stage-pad" aria-label="Interactive exploded 3D CodeGhost layers">
+        <div class="hud-chip">
+          <strong>EXPLODED VIEW</strong>
+          <span>Hover a check card to isolate layer</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 // Engagement Flow -->
+  <section id="chapter-engagement" class="shell story-chapter">
+    <div class="chapter-intro" data-reveal>
+      <span class="eyebrow">04 // Methodology</span>
+      <h2>How an engagement works.</h2>
+      <p>Every review follows explicit written scope and ends with private, actionable remediation guidance.</p>
+    </div>
+
+    <div class="steps-grid">
+      {engagementSteps.map((s) => (
+        <article class="card step-card" data-reveal>
+          <span class="step-num">STEP {s.step}</span>
+          <h3>{s.title}</h3>
+          <p style="margin-bottom: 0;">{s.detail}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="actions" style="margin-top: 28px;" data-reveal>
+      <a class="btn" href="/testing-rules">Read full testing rules</a>
+      <a class="btn btn-ghost" href="/contact">Get in touch</a>
+    </div>
+  </section>
 </Base>

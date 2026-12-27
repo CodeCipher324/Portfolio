@@ -1,1 +1,1 @@
-{"name":"soham-portfolio","type":"module","private":true,"scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview"},"dependencies":{"astro":"^5.0.0"}}
+{"name":"soham-portfolio","type":"module","private":true,"scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview"},"dependencies":{"astro":"^5.0.0","gsap":"^3.15.1","three":"^0.188.0"}}

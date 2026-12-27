@@ -1,17 +1,127 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '../style.css';
 import { me } from '../data.js';
-const { title } = Astro.props;
-const nav = [['/','Home'],['/about','About'],['/projects','Projects'],['/writeups','Write-ups'],['/testing-rules','Testing rules'],['/contact','Contact']];
+
+const {
+  title,
+  description = 'Security researcher portfolio: access control research, CodeGhost static analysis, write-ups, and testing rules.',
+  page = 'default'
+} = Astro.props;
+
+const nav = [
+  ['/', 'Home'],
+  ['/about', 'About'],
+  ['/projects', 'Projects'],
+  ['/writeups', 'Write-ups'],
+  ['/testing-rules', 'Testing rules'],
+  ['/contact', 'Contact']
+];
+
 const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const pageTitle = title === 'Home' ? `${me.name} — ${me.role}` : `${title} | ${me.name}`;
 ---
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | {me.name}</title>
-<meta name="description" content="Security researcher portfolio: projects, write-ups and testing rules.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=IBM+Plex+Sans:wght@400;600&display=swap">
-</head><body>
-<header><a class="brand" href="/">{me.name}</a><nav>{nav.map(([h,t]) => <a href={h} aria-current={here===h?'page':undefined}>{t}</a>)}</nav></header>
-<main><slot /></main>
-<script is:inline src="/fx.js" defer></script>
-</body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#151233" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+  />
+  <ClientRouter />
+</head>
+<body data-page={page}>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Persistent 3D WebGL backdrop across routes -->
+  <div class="stage-backdrop" transition:persist="stage" aria-hidden="true">
+    <div class="stage-aura"></div>
+    <canvas id="stage-canvas"></canvas>
+    <div class="stage-vignette"></div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>{me.name}</span>
+        <span class="brand-tag">AppSec</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Main navigation">
+        {nav.map(([href, label]) => (
+          <a href={href} aria-current={here === href || (href !== '/' && here.startsWith(href)) ? 'page' : undefined}>
+            {label}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>{me.name}</span>
+        </a>
+        <p class="footer-note">{me.intro}</p>
+        <p class="status-pill"><span class="pulse-dot" aria-hidden="true"></span>{me.availability}</p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-heading">Explore</p>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/projects">Projects</a></li>
+          <li><a href="/writeups">Write-ups</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-heading">Engagement</p>
+        <ul>
+          <li><a href="/testing-rules">Testing rules</a></li>
+          <li><a href="/contact">Contact</a></li>
+          {me.github && <li><a href={me.github} target="_blank" rel="noreferrer">GitHub</a></li>}
+          {me.linkedin && <li><a href={me.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>}
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { initStageController } from '../scripts/stage3d.js';
+    initStageController();
+  </script>
+</body>
+</html>

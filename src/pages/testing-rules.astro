@@ -1,5 +1,41 @@
 ---
 import Base from '../layouts/Base.astro';
-const rules = ['I test only with written authorisation from someone entitled to give it.','We agree the scope, dates and allowed methods before I start.','Anything outside the scope is not touched.','I access only the data needed to prove an issue, and keep it confidential.','No denial-of-service or destructive testing unless explicitly agreed.','Findings go privately to the owner. I publish only with permission.'];
+import { testingRuleGroups } from '../data.js';
 ---
-<Base title="Testing rules"><h1>Testing rules</h1><ul>{rules.map(r => <li>{r}</li>)}</ul></Base>
+<Base
+  title="Testing rules"
+  page="testing-rules"
+  description="Clear scope, safety, and private disclosure standards for security testing."
+>
+  <section class="shell page-header">
+    <span class="eyebrow">Rules of Engagement</span>
+    <h1>Testing rules</h1>
+    <p class="lead">
+      Every assessment runs on explicit written permission, strict scope boundaries, and private disclosure.
+    </p>
+  </section>
+
+  <section class="shell page-section" style="padding-top: 12px;">
+    <div class="grid-3">
+      {testingRuleGroups.map((group) => (
+        <article class="card">
+          <span class="step-num">{group.num}</span>
+          <h3>{group.heading}</h3>
+          <ul class="clean-list" style="margin-top: 12px;">
+            {group.rules.map((rule) => (
+              <li>{rule}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <div class="glass-panel callout" style="margin-top: 28px;">
+      <h3 style="margin-bottom: 8px;">Want to coordinate an authorised review?</h3>
+      <p style="margin-bottom: 16px;">
+        Before any test begins, we confirm target URLs/repositories, dates, and acceptable methods in writing.
+      </p>
+      <a class="btn" href="/contact">Contact me</a>
+    </div>
+  </section>
+</Base>

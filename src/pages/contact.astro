@@ -1,9 +1,57 @@
 ---
 import Base from '../layouts/Base.astro';
 import { me } from '../data.js';
-const links = [['Email', me.email && `mailto:${me.email}`], ['GitHub', me.github], ['LinkedIn', me.linkedin]].filter(l => l[1]);
+
+const links = [
+  ['Email', me.email && `mailto:${me.email}`],
+  ['GitHub', me.github],
+  ['LinkedIn', me.linkedin]
+].filter((l) => l[1]);
 ---
-<Base title="Contact"><h1>Contact</h1>
-<p>Questions about a project or a write-up? Get in touch.</p>
-{links.map(([t,h]) => <a class="btn" href={h}>{t}</a>)}
-{!links.length && <p>Contact links are coming soon.</p>}</Base>
+<Base
+  title="Contact"
+  page="contact"
+  description="Get in touch with Soham regarding security reviews, CodeGhost, or write-ups."
+>
+  <section class="shell page-header">
+    <span class="eyebrow">Get In Touch</span>
+    <h1>Contact</h1>
+    <p class="lead">Questions about a project, write-up, or an authorised security review? Reach out directly.</p>
+  </section>
+
+  <section class="shell page-section" style="padding-top: 12px;">
+    <div class="grid-2">
+      <article class="card">
+        <span class="eyebrow">Availability</span>
+        <h3>What to reach out for</h3>
+        <ul class="clean-list">
+          <li>Authorised web application &amp; access-control security testing</li>
+          <li>Questions or feedback on CodeGhost and source code analysis</li>
+          <li>Security research collaborations &amp; AppSec internship opportunities</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="eyebrow">Channels</span>
+        <h3>Direct links</h3>
+        {links.length ? (
+          <div class="actions" style="margin-top: 12px;">
+            {links.map(([label, href]) => (
+              <a class="btn" href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
+                {label}
+              </a>
+            ))}
+          </div>
+        ) : (
+          <div>
+            <p>Contact links are being configured in <code>src/data.js</code> and will be live shortly.</p>
+            <p class="status-pill"><span class="pulse-dot" aria-hidden="true"></span>{me.availability}</p>
+          </div>
+        )}
+        <div class="actions" style="margin-top: 20px;">
+          <a class="btn btn-ghost" href="/testing-rules">Review testing rules first</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</Base>

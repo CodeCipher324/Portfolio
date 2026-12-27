@@ -1,7 +1,72 @@
 ---
 import Base from '../layouts/Base.astro';
-import { me } from '../data.js';
+import { me, focusAreas } from '../data.js';
 ---
-<Base title="About"><h1>About</h1>
-<ul>{me.facts.map(f => <li>{f}</li>)}</ul>
-<h2>Skills</h2><div class="grid">{me.skills.map(s => <div class="tilt"><h3>{s}</h3></div>)}</div></Base>
+<Base
+  title="About"
+  page="about"
+  description="Background, academic path, certifications, and bug bounty platforms for Soham."
+>
+  <section class="shell page-header">
+    <span class="eyebrow">Background &amp; Credentials</span>
+    <h1>About</h1>
+    <p class="lead">{me.intro}</p>
+  </section>
+
+  <section class="shell page-section" style="padding-top: 12px;">
+    <div class="metrics-strip" style="margin-bottom: 36px;">
+      {me.metrics.map((m) => (
+        <div class="metric-cell">
+          <span class="metric-val">{m.value}</span>
+          <span class="metric-label">{m.label}</span>
+        </div>
+      ))}
+    </div>
+
+    <span class="eyebrow">Education &amp; Certifications</span>
+    <h2>Academic &amp; technical path</h2>
+    <div class="grid-3" style="margin-top: 20px; margin-bottom: 44px;">
+      {me.credentials.map((cred) => (
+        <article class="card">
+          <span class="step-num">{cred.period}</span>
+          <h3>{cred.title}</h3>
+          <p class="mono" style="font-size: 0.84rem; color: var(--cyan); margin-bottom: 10px;">{cred.org}</p>
+          <p style="margin-bottom: 0;">{cred.detail}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <span class="eyebrow">Bug Bounty</span>
+        <h3>Active platforms</h3>
+        <p>Hunting web application and API flaws responsibly across five platforms:</p>
+        <div class="tag-row">
+          {me.platforms.map((platform) => (
+            <span class="chip">{platform}</span>
+          ))}
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="eyebrow">Research Areas</span>
+        <h3>Core bug classes</h3>
+        <ul class="clean-list">
+          {focusAreas.map((f) => (
+            <li>
+              <strong>{f.title}:</strong> {f.description}
+            </li>
+          ))}
+          <li>
+            <strong>Source code analysis:</strong> Learning static review workflows and building CodeGhost.
+          </li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="actions" style="margin-top: 32px;">
+      <a class="btn" href="/projects">Explore CodeGhost</a>
+      <a class="btn btn-ghost" href="/testing-rules">Testing rules</a>
+    </div>
+  </section>
+</Base>

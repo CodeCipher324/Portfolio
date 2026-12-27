@@ -1,8 +1,55 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-const posts = (await getCollection('writeups', p => !p.data.draft)).sort((a,b) => b.data.date - a.data.date);
+
+const posts = (await getCollection('writeups', (p) => !p.data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
 ---
-<Base title="Write-ups"><h1>Write-ups</h1>
-{!posts.length && <p>The first write-up is on its way.</p>}
-<div class="grid">{posts.map(p => <article class="tilt"><h3><a href={`/writeups/${p.id}`}>{p.data.title}</a></h3><p>{p.data.summary}</p></article>)}</div></Base>
+<Base
+  title="Write-ups"
+  page="writeups"
+  description="Vulnerability case studies, access control notes, and source review write-ups."
+>
+  <section class="shell page-header">
+    <span class="eyebrow">Research Notes</span>
+    <h1>Write-ups</h1>
+    <p class="lead">
+      Notes on access control flaws, business logic patterns, and lessons learned from source code audits.
+    </p>
+  </section>
+
+  <section class="shell page-section" style="padding-top: 12px;">
+    {!posts.length ? (
+      <article class="glass-panel callout">
+        <span class="eyebrow" style="margin-bottom: 8px;">In Progress</span>
+        <h3>The first write-up is on its way.</h3>
+        <p>
+          Case studies are published only with permission or after sensitive details are safely redacted.
+          In the meantime, explore my current tooling or testing methodology.
+        </p>
+        <div class="actions">
+          <a class="btn" href="/projects">View CodeGhost</a>
+          <a class="btn btn-ghost" href="/testing-rules">Testing rules</a>
+        </div>
+      </article>
+    ) : (
+      <div class="grid-2">
+        {posts.map((p) => (
+          <article class="card">
+            <span class="step-num">
+              {p.data.date.toLocaleDateString('en-IN', { dateStyle: 'long' })}
+            </span>
+            <h3>
+              <a href={`/writeups/${p.id}`} style="text-decoration: none;">{p.data.title}</a>
+            </h3>
+            <p>{p.data.summary}</p>
+            <a class="back-link" style="margin-bottom: 0;" href={`/writeups/${p.id}`}>
+              Read write-up →
+            </a>
+          </article>
+        ))}
+      </div>
+    )}
+  </section>
+</Base>
